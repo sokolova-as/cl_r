@@ -8,7 +8,7 @@ name=Clip Reproject
 qgisMinimumVersion=3.28
 description=Обрезка и преобразование векторных данных
 version=0.3
-author=KalmikovStepan
+author=SokolovaAlina
 email=kalmykovstepan4@gmail.com
 
 about=Плагин предназначен для подготовки набора пространственных данных OpenStreetMap. Выполняет выбор административной территории по атрибуту, обрезку векторных слоев по выбранной границе и перепроецирование результатов в заданную зону ГСК-2011.
