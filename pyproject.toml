@@ -1,0 +1,21 @@
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["clip_reproject/test", "clip_reproject/help", "clip_reproject/resources.py", "clip_reproject/plugin_upload.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "C4"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["clip_reproject", "conftest", "test_processor"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.coverage.run]
+source = ["clip_reproject"]
+omit = ["*/resources.py", "*/__init__.py", "*/test/*", "*/help/*", "*/plugin_upload.py"]
