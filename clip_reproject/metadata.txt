@@ -1,19 +1,20 @@
 # This file contains metadata for your plugin.
 
-# This file should be included when you package your plugin.# Mandatory items:
+# This file should be included when you package your plugin.
+# Mandatory items:
 
 [general]
 name=Clip Reproject
-qgisMinimumVersion=3.0
+qgisMinimumVersion=3.28
 description=Обрезка и преобразование векторных данных
-version=0.1
-author=A
-email=A
+version=0.3
+author=KalmikovStepan
+email=kalmykovstepan4@gmail.com
 
-about=Provide a brief description of the plugin and its purpose.
+about=Плагин предназначен для подготовки набора пространственных данных OpenStreetMap. Выполняет выбор административной территории по атрибуту, обрезку векторных слоев по выбранной границе и перепроецирование результатов в заданную зону ГСК-2011.
 
-tracker=http://bugs
-repository=http://repo
+tracker=https://github.com/kalmykovstepan4-arch/clip_reproject/issues
+repository=https://github.com/kalmykovstepan4-arch/clip_reproject
 # End of mandatory metadata
 
 # Recommended items:
@@ -23,13 +24,13 @@ hasProcessingProvider=no
 # changelog=
 
 # Tags are comma separated with spaces allowed
-tags=python
+tags=python, vector, clip, reproject, osm, openstreetmap
 
-homepage=http://homepage
-category=Plugins
+homepage=https://github.com/kalmykovstepan4-arch/clip_reproject
+category=Vector
 icon=icon.png
 # experimental flag
-experimental=True
+experimental=False
 
 # deprecated flag (applies to the whole plugin, not just a single version)
 deprecated=False
@@ -39,8 +40,6 @@ deprecated=False
 # Check the documentation for more information.
 # plugin_dependencies=
 
-Category of the plugin: Raster, Vector, Database or Web
-# category=
 
 # If the plugin can run on QGIS Server.
 server=False
