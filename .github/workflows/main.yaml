@@ -14,4 +14,4 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - run: ruff check .
       - run: ruff format --check .
-      - run: python -m pytest
+      - run: python -m pytest --cov=clip_reproject --cov-report=term-missing --cov-fail-under=70
