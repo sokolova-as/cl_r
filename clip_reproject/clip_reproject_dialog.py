@@ -18,7 +18,10 @@ FORM_CLASS, _ = uic.loadUiType(
 
 
 class ClipReprojectDialog(QtWidgets.QDialog, FORM_CLASS):
+    """Collect and validate processing parameters before accepting the form."""
+
     def __init__(self, parent=None):
+        """Initialize widgets, input signals and live validation."""
         super().__init__(parent)
         self.setupUi(self)
         self.epsg_code.setValidator(QIntValidator(1, 2147483647, self))
@@ -36,6 +39,7 @@ class ClipReprojectDialog(QtWidgets.QDialog, FORM_CLASS):
         self.refresh_validation()
 
     def parameters(self):
+        """Return the current form values in the processor parameter format."""
         return {
             "osm_folder": self.osm_path.filePath().strip(),
             "adm_file": self.adm_shp.filePath().strip(),
@@ -47,11 +51,13 @@ class ClipReprojectDialog(QtWidgets.QDialog, FORM_CLASS):
         }
 
     def schedule_validation(self, *_):
+        """Disable processing and debounce repeated validation requests."""
         self.ok_button.setEnabled(False)
         self.validation_status.setText("Проверка данных…")
         self.timer.start()
 
     def validate_inputs(self):
+        """Return an empty string on success or a user-readable validation error."""
         try:
             Processor.validate(self.parameters())
         except ValueError as error:
@@ -64,15 +70,18 @@ class ClipReprojectDialog(QtWidgets.QDialog, FORM_CLASS):
         return ""
 
     def refresh_validation(self):
+        """Update status text and button availability; return validation result."""
         error = self.validate_inputs()
         self.ok_button.setEnabled(not error)
         self.validation_status.setText(error or "Данные проверены. Можно начать обработку.")
         return not error
 
     def showEvent(self, event):
+        """Refresh current parameters when the dialog is shown."""
         super().showEvent(event)
         self.refresh_validation()
 
     def accept(self):
+        """Accept the dialog only when validation completes successfully."""
         if self.refresh_validation():
             super().accept()

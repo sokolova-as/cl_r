@@ -15,8 +15,22 @@ from qgis.core import (
 
 
 class Processor:
+    """Validate form data and run the QGIS geoprocessing pipeline."""
+
     @staticmethod
     def validate(params, create_output=False):
+        """Check source files, polygon selection, CRS, and output permissions.
+
+        Args:
+            params: Dictionary of paths, field name, field value, and EPSG code.
+            create_output: Create the output directory when starting processing.
+
+        Returns:
+            Boundary layer, input path/layer pairs, target CRS, and output path.
+
+        Raises:
+            ValueError: If any required parameter or input layer is invalid.
+        """
         osm = params["osm_folder"].strip()
         adm = params["adm_file"].strip()
         field = params["field_name"].strip()
@@ -87,6 +101,19 @@ class Processor:
 
     @staticmethod
     def process(params, progress=None):
+        """Clip and reproject each input layer, saving the result in GeoPackage.
+
+        Args:
+            params: Validated form parameters, including the show-results flag.
+            progress: Optional QProgressDialog used to report overall progress.
+
+        Returns:
+            Number of successfully processed input layers.
+
+        Raises:
+            ValueError: If input validation or result opening fails.
+            Exception: If a QGIS processing algorithm fails.
+        """
         boundary, layers, crs, output = Processor.validate(params, create_output=True)
         total = 1 + 2 * len(layers)
         step = 0
